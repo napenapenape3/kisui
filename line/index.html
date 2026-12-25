@@ -506,11 +506,11 @@ footer {
     <div class="inner">
       <h2 class="label">TICKET</h2>
       <p class="sale-date" data-sale="headline">2026.09.26 SAT 10:00〜</p>
-      <p class="sale-sub" data-sale="sub">LivePocketにて前売チケット発売</p>
+      <p class="sale-sub" data-sale="sub">LivePocket・イープラスにて前売チケット発売</p>
       <a class="btn" data-sale="btn" href="https://livepocket.jp/e/r_v92" target="_blank" rel="noopener">
-        <span data-sale="btn-label">チケット販売ページへ</span><span class="arrow" aria-hidden="true">→</span>
+        <span data-sale="btn-label">LivePocketの販売ページへ</span><span class="arrow" aria-hidden="true">→</span>
       </a>
-      <p class="ticket-note">LivePocket（外部サイト）に移動します。</p>
+      <a class="btn" data-sale="btn" href="https://eplus.jp/sf/detail/4624120001" target="_blank" rel="noopener" style="margin: 12px 0 0 12px">イープラスで購入する <span class="arrow" aria-hidden="true">→</span></a><p class="ticket-note">各販売サイト（外部サイト）に移動します。</p>
       <div class="cal" id="cal" role="group" aria-label="発売日をカレンダーに追加">
         <div class="cal-tile" aria-hidden="true">
           <span class="cal-mon" data-cal="mon">SEP</span>
@@ -589,7 +589,7 @@ footer {
     set("headline", "公演は終了しました");
     set("sub", "ご来場いただいた皆さま、ありがとうございました！");
     var btn = document.querySelector('[data-sale="btn"]');
-    if (btn) btn.hidden = true;
+    document.querySelectorAll('[data-sale="btn"]').forEach(function(el) { el.hidden = true; });
     var note = document.querySelector(".ticket-note");
     if (note) note.hidden = true;
     var s = document.getElementById("sticky");
@@ -606,9 +606,9 @@ footer {
     if (ics) ics.href = "/assets/kisui-live.ics";
     if (g) g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Presented%20by%20Nape.%20%E2%80%9CKISUI%E2%80%9D&dates=20270205T093000Z/20270205T130000Z&details=OPEN%2018%3A30%20%2F%20START%2019%3A00%0A%E7%89%B9%E8%A8%AD%E3%82%B5%E3%82%A4%E3%83%88%20https%3A%2F%2Fkisui.thisisnape.com%2F&location=TOKIO%20TOKYO%EF%BC%88%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%AE%87%E7%94%B0%E5%B7%9D%E7%94%BA3-7%20B1%EF%BC%89';
     set("headline", "前売チケット 発売中");
-    set("sub", "LivePocketにて販売中");
-    set("btn-label", "チケットを購入する");
-    set("sticky-label", "チケットを購入する");
+    set("sub", "LivePocket・イープラスで販売中");
+    set("btn-label", "LivePocketで購入する");
+    set("sticky-label", "LivePocketで購入する");
   }
 
   // スマホ：ヒーローを過ぎたら下部にチケットボタンを出す（チケット欄が見えている間は隠す）
